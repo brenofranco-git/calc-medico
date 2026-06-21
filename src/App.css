@@ -1,0 +1,539 @@
+/* =========================================
+   IMPORTAÇÃO DE FONTES (Google Fonts)
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@400;700&display=swap');
+
+/* =========================================
+   VARIAVEIS DE TEMA (Identidade Práxis)
+   ========================================= */
+:root {
+  --praxis-navy: #0B1B32;    /* Azul Marinho Profundo (Logo) */
+  --praxis-gold: #C5A059;    /* Dourado da Coluna */
+  --praxis-gold-dim: #D4AF37; 
+  --praxis-gold-light: #F3E5AB;
+  --praxis-gray: #f8f9fa;    /* Fundo suave */
+  --praxis-text: #1e293b;
+  --font-serif: 'Merriweather', serif;
+  --font-sans: 'Lato', -apple-system, sans-serif;
+}
+
+/* Reset básico */
+* { box-sizing: border-box; }
+
+body { 
+  background-color: #f1f4f9; 
+  /* Mantemos BLOCK para o app principal não "pular", mas o Login tem flex próprio no JSX */
+  display: block; 
+  margin: 0; 
+  min-height: 100vh; 
+  padding: 0 20px 20px 20px; 
+  color: var(--praxis-text);
+  font-family: var(--font-sans); 
+}
+
+.container { 
+  width: 100%; 
+  max-width: 1600px; 
+  margin: 0 auto;
+  padding-top: 15px; 
+}
+
+/* =========================================
+   LOGOS
+   ========================================= */
+.app-logo-main { 
+  display: block; 
+  max-height: 160px; 
+  width: auto; 
+  margin: 0 auto 15px auto; 
+  object-fit: contain; 
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); 
+}
+
+.auth-logo { 
+  max-height: 140px; 
+  width: auto; 
+  margin-bottom: 25px; 
+  display: block; 
+  margin-left: auto; 
+  margin-right: auto; 
+}
+
+/* =========================================
+   TIPOGRAFIA "ACADEMIA"
+   ========================================= */
+.main-title { 
+  text-align: center; 
+  color: var(--praxis-navy); 
+  margin: 10px 0 10px 0; 
+  font-family: var(--font-serif); 
+  font-size: 1.6rem; 
+  font-weight: 900; 
+  text-transform: uppercase; 
+  letter-spacing: 0.5px;
+}
+
+.subtitle { 
+  color: #64748b; 
+  margin: 0; 
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem; 
+  text-align: center; 
+  margin-bottom: 25px; 
+}
+
+.section-title { 
+  font-family: var(--font-serif);
+  font-size: 1rem; 
+  text-transform: uppercase; 
+  letter-spacing: 0.05em; 
+  color: var(--praxis-navy); 
+  margin-bottom: 15px; 
+  border-bottom: 2px solid var(--praxis-gold); 
+  padding-bottom: 5px; 
+  font-weight: 700; 
+  margin-top: 0; 
+  display: inline-block;
+}
+
+/* =========================================
+   TELA DE LOGIN
+   ========================================= */
+.auth-card { 
+  max-width: 450px !important; 
+  /* Margem automática garante centralização horizontal dentro do Flex container do Login */
+  margin: 0 auto; 
+  box-shadow: 0 25px 50px -12px rgba(11, 27, 50, 0.15) !important; 
+  padding: 40px !important; 
+  border-top: 6px solid var(--praxis-navy) !important; 
+}
+
+.link-action { 
+  color: var(--praxis-navy); 
+  cursor: pointer; 
+  text-decoration: none; 
+  font-size: 0.85rem; 
+  font-weight: bold;
+  border-bottom: 1px solid var(--praxis-gold);
+}
+
+/* =========================================
+   BARRA DE TOPO
+   ========================================= */
+.screen-only.top-bar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 20px; 
+  padding: 10px 20px; 
+  background: white; 
+  border-radius: 4px; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+  border: 1px solid #e2e8f0; 
+  border-left: 4px solid var(--praxis-gold); 
+}
+
+.medico-info { 
+  font-size: 0.95rem; 
+  color: var(--praxis-navy); 
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+}
+
+.medico-info::before { content: "⚕️"; font-size: 1.2rem; }
+
+.btn-logout { 
+  background: white; 
+  border: 1px solid #cbd5e1; 
+  border-radius: 4px; 
+  padding: 6px 16px; 
+  font-size: 0.8rem; 
+  cursor: pointer; 
+  color: #64748b; 
+  font-weight: bold; 
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+
+.btn-logout:hover { 
+  background: var(--praxis-navy); 
+  color: var(--praxis-gold); 
+  border-color: var(--praxis-navy); 
+}
+
+/* =========================================
+   GRID DE PROTOCOLOS (Menu Inicial)
+   ========================================= */
+.grid-menu { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px; 
+}
+@media (max-width: 1200px) { .grid-menu { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .grid-menu { grid-template-columns: repeat(2, 1fr); } }
+
+.med-button { 
+  background: white; 
+  border: 1px solid #e2e8f0; 
+  padding: 25px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  text-align: left; 
+  transition: all 0.3s ease; 
+  display: flex; 
+  flex-direction: column; 
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); 
+  height: 100%; 
+  justify-content: center; 
+  position: relative;
+  overflow: hidden;
+}
+
+.med-button:hover { 
+  border-color: var(--praxis-gold); 
+  transform: translateY(-3px); 
+  box-shadow: 0 10px 20px -5px rgba(11, 27, 50, 0.1); 
+}
+.med-button:hover .med-name { color: var(--praxis-navy); }
+
+.med-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: var(--praxis-gold);
+  transition: width 0.3s ease;
+}
+.med-button:hover::after { width: 100%; }
+
+.med-name { 
+  font-family: var(--font-serif);
+  font-weight: 900; 
+  font-size: 1.2rem; 
+  color: #334155; 
+  transition: color 0.3s;
+}
+.med-ref { font-size: 0.85rem; color: #64748b; margin-top: 6px; font-style: italic; }
+
+/* =========================================
+   CARDS E ELEMENTOS GERAIS
+   ========================================= */
+.screen-only { display: block; }
+
+.card { 
+  background: white; 
+  padding: 30px; 
+  border-radius: 8px; 
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); 
+  border: 1px solid #e2e8f0; 
+  width: 100%; 
+  border-top: 4px solid var(--praxis-gold); 
+}
+
+.btn-voltar { 
+  background: none; 
+  border: none; 
+  cursor: pointer; 
+  color: var(--praxis-navy); 
+  font-weight: 700; 
+  margin-bottom: 15px; 
+  font-size: 0.9rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-imprimir { 
+  width: 100%; 
+  background-color: var(--praxis-navy); 
+  color: white; 
+  padding: 14px; 
+  border-radius: 6px; 
+  font-size: 1rem; 
+  font-weight: bold; 
+  border: none; 
+  cursor: pointer; 
+  margin-top: 20px; 
+  transition: 0.2s; 
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn-imprimir:hover { background-color: #1e2e4a; box-shadow: 0 4px 12px rgba(11, 27, 50, 0.2); }
+.btn-imprimir:disabled { background: #cbd5e1 !important; cursor: not-allowed; box-shadow: none; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { 
+  display: block; 
+  margin-bottom: 8px; 
+  font-weight: 700; 
+  color: var(--praxis-navy); 
+  font-size: 0.75rem; 
+  text-transform: uppercase; 
+  letter-spacing: 0.1em; 
+}
+
+.input-group input, .input-group select { 
+  width: 100%; 
+  padding: 8px 12px; 
+  border: 1px solid #cbd5e1; 
+  border-radius: 4px; 
+  font-size: 1rem; 
+  font-family: var(--font-sans);
+  outline: none; 
+  transition: 0.2s; 
+  color: var(--praxis-navy); 
+  background-color: #fff; 
+  height: 45px; 
+}
+.input-group input:focus, .input-group select:focus { 
+  border-color: var(--praxis-navy); 
+  box-shadow: 0 0 0 1px var(--praxis-navy); 
+}
+
+.alert { 
+  color: #7f1d1d; 
+  font-size: 0.9rem; 
+  margin-bottom: 15px; 
+  text-align: center; 
+  font-weight: bold; 
+  background: #fef2f2; 
+  padding: 12px; 
+  border-radius: 4px; 
+  border-left: 4px solid #ef4444; 
+  border-top: none; border-right: none; border-bottom: none;
+}
+
+/* =========================================
+   PRESCRIÇÃO (Horizontal)
+   ========================================= */
+.prescription-container { display: flex; flex-direction: column; gap: 20px; }
+
+.prescription-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 200px 200px; 
+  gap: 25px;
+  align-items: end;
+  background: var(--praxis-gray);
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.prescription-alert-row { grid-column: 1 / -1; margin-bottom: 10px; }
+
+.result-box { 
+  background: #f0f9ff; 
+  border: 1px solid #bae6fd; 
+  padding: 20px; 
+  border-radius: 6px; 
+  margin-top: 0; 
+  text-align: left; 
+  font-size: 0.95rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  gap: 20px; 
+  color: var(--praxis-navy);
+}
+.result-box.warning { background: #fff1f2; border-color: #fecdd3; color: #881337; }
+
+/* =========================================
+   EDITORES DE DOCUMENTOS
+   ========================================= */
+.docs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; 
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.doc-editor-block { 
+  background: white; 
+  border: 1px solid #e2e8f0; 
+  border-radius: 6px; 
+  padding: 0; 
+  display: flex; 
+  flex-direction: column; 
+  height: 100%; 
+  transition: box-shadow 0.2s;
+}
+.doc-editor-block:focus-within {
+  border-color: var(--praxis-gold);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.doc-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 12px 15px; 
+  background: var(--praxis-navy); 
+  border-radius: 5px 5px 0 0; 
+}
+.doc-header span { 
+  font-weight: 700; 
+  color: var(--praxis-gold); 
+  font-size: 0.8rem; 
+  text-transform: uppercase; 
+  letter-spacing: 0.05em;
+}
+
+.doc-textarea { 
+  width: 100%; 
+  padding: 15px; 
+  border: none; 
+  font-family: 'Courier New', Courier, monospace; 
+  font-size: 0.85rem; 
+  line-height: 1.5; 
+  min-height: 250px; 
+  resize: vertical; 
+  color: #334155; 
+  border-radius: 0 0 6px 6px; 
+  flex-grow: 1; 
+  background-color: #fffff9; 
+}
+.doc-textarea:focus { outline: none; background: white; }
+
+.btn-mini-print { 
+  background: rgba(255,255,255,0.1); 
+  color: white; 
+  border: 1px solid rgba(255,255,255,0.2); 
+  padding: 4px 10px; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  font-size: 0.75rem; 
+  font-weight: bold; 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  transition: all 0.2s;
+}
+.btn-mini-print:hover { background: var(--praxis-gold); color: var(--praxis-navy); border-color: var(--praxis-gold); }
+
+/* =========================================
+   IMPRESSÃO
+   ========================================= */
+.print-area { display: none; }
+@media print {
+  .screen-only, body { visibility: hidden; background: white; margin: 0; padding: 0; height: 0; overflow: visible; }
+  .hide-on-print { display: none !important; }
+  .print-area { visibility: visible; display: block; position: absolute; top: 0; left: 0; width: 100%; padding: 1.5cm; color: black; background: white; }
+  .print-header-row { display: flex; align-items: center; justify-content: center; gap: 30px; border-bottom: 2px solid black; padding-bottom: 15px; margin-bottom: 30px; text-align: center; }
+  .print-logo { max-height: 120px; width: auto; object-fit: contain; }
+  .print-doc-info h1 { font-size: 18pt; margin: 0; text-transform: uppercase; letter-spacing: 1px; color: #000; font-family: serif; }
+  .print-doc-info h2 { font-size: 12pt; margin: 5px 0; font-weight: bold; }
+  .medico-details { font-size: 10pt; color: #333; line-height: 1.4; margin-top: 8px; }
+  .print-patient { margin-bottom: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; display: flex; justify-content: space-between; font-size: 12pt; }
+  .print-patient .value { font-weight: bold; }
+  .print-usage-title { text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 20px; font-size: 12pt; font-family: serif; }
+  .print-pre-text { font-family: 'Times New Roman', serif; font-size: 12pt; white-space: pre-wrap; line-height: 1.6; margin: 0; }
+  .print-body-box { padding: 5px; min-height: 250px; margin-bottom: 10px; }
+  .print-footer { margin-top: 50px; text-align: center; page-break-inside: avoid; }
+  .signature-line { border-top: 1px solid black; width: 50%; margin: 0 auto; padding-top: 5px; font-size: 10pt; }
+}
+
+/* =========================================
+   MODAL (QR CODE E COMPARTILHAMENTO)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(11, 27, 50, 0.8); /* Navy com transparência */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  border-top: 6px solid #C5A059; /* Dourado Praxis */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.qr-code-container {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.qr-code-img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.btn-whatsapp:hover { background-color: #128C7E; }
+
+.btn-fechar {
+  background-color: transparent;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-fechar:hover { background-color: #f1f5f9; color: #0f172a; }
+
+.modal-title {
+  color: #0B1B32;
+  font-family: 'Merriweather', serif;
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.modal-desc {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
